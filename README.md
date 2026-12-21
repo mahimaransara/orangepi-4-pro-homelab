@@ -22,6 +22,9 @@ This repo is the overview: architecture, setup notes, security choices, backups,
 
 | Repo | What it is |
 |---|---|
+| [orangepi-soc-lab](https://github.com/mahimaransara/orangepi-soc-lab) | SOC lab: Cowrie honeypot + Suricata IDS, AI threat reports (Claude), Kali red-team playbook, detection scorecard |
+| [orangepi-devops-platform](https://github.com/mahimaransara/orangepi-devops-platform) | Gitea + CI/CD + registry, k3s, Prometheus + Grafana dashboards |
+| [orangepi-mcp-server](https://github.com/mahimaransara/orangepi-mcp-server) | MCP server so Claude can safely observe and operate the server |
 | [orangepi-telegram-bot](https://github.com/mahimaransara/orangepi-telegram-bot) | Telegram control bot: status, services on/off, reboot, speed test, password-protected root shell |
 | [orangepi-oled-dashboard](https://github.com/mahimaransara/orangepi-oled-dashboard) | Animated multi-page OLED dashboard + DS3231 clock |
 | [orangepi-web-dashboard](https://github.com/mahimaransara/orangepi-web-dashboard) | Animated web start page with live stats (replaced Homer) |
