@@ -44,6 +44,7 @@ This repo is the overview: architecture, setup notes, security choices, backups,
 | AdGuard Home | ad blocking on every device | Docker, used as Tailscale DNS | tailnet |
 | Uptime Kuma | monitoring, Telegram Down/Up alerts | Docker | tailnet |
 | Scrutiny | NVMe health (SMART) | Docker | tailnet |
+| CyberChef, NetAlertX, BentoPDF, ConvertX, Excalidraw, linkding | online decoders, Fing, iLovePDF, CloudConvert, Miro, Raindrop | Docker → [toolbox/](toolbox/) | tailnet (`tailscale serve`) |
 | Joplin sync + iPhone Reminders | Notion / iCloud Notes | Nextcloud WebDAV / CalDAV | Funnel |
 | opi-dash, OLED dashboard, Telegram bot, NPU tagger | my own code | systemd | see repos |
 
@@ -116,6 +117,7 @@ Because the board sits behind the MiFi's carrier-grade NAT, **no port is open to
 - [docs/backups.md](docs/backups.md): eMMC snapshots (first version), nightly export, laptop → HDD
 - [docs/nextcloud.md](docs/nextcloud.md): Nextcloud on Docker with the whole NAS as external storage
 - [docs/selfhosted-services.md](docs/selfhosted-services.md): Vaultwarden, SearXNG, dashboard
+- [toolbox/](toolbox/): security, design and study apps (Docker Compose)
 - [docs/openclaw.md](docs/openclaw.md): hardened OpenClaw AI assistant (later removed)
 - [docs/cpu-heat.md](docs/cpu-heat.md): thermal tuning
 - [scripts/emmc-backup.sh](scripts/emmc-backup.sh): first backup script (rsync snapshots with hard links)

@@ -1,0 +1,89 @@
+# Security toolbox: CyberChef (decoder/crypto/forensics) + NetAlertX (who is on my network)
+# Both listen on 127.0.0.1 only; Tailscale devices reach them on the Tailscale IP.
+name: toolbox
+services:
+  cyberchef:
+    image: ghcr.io/gchq/cyberchef:latest
+    container_name: cyberchef
+    restart: unless-stopped
+    ports: ["127.0.0.1:8090:8080"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    logging: &log { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+  netalertx:
+    image: ghcr.io/netalertx/netalertx:latest
+    container_name: netalertx
+    restart: unless-stopped
+    network_mode: host          # needed for ARP scans
+    read_only: true
+    user: "20211:20211"
+    cap_drop: [ALL]
+    cap_add: [NET_RAW, NET_ADMIN, NET_BIND_SERVICE]
+    environment:
+      LISTEN_ADDR: 127.0.0.1
+      PORT: "20211"
+      GRAPHQL_PORT: "20212"
+    volumes:
+      - netalertx_data:/data
+      - /etc/localtime:/etc/localtime:ro
+    tmpfs: ["/tmp:uid=20211,gid=20211,mode=1700,size=96m"]
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 256
+    logging: *log
+  bentopdf:                     # PDF tools; files never leave the browser
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    container_name: bentopdf
+    restart: unless-stopped
+    ports: ["127.0.0.1:8091:8080"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    logging: *log
+  excalidraw:                   # whiteboard; drawings stay in the browser, save as .excalidraw file
+    image: excalidraw/excalidraw:latest
+    container_name: excalidraw
+    restart: unless-stopped
+    ports: ["127.0.0.1:8093:80"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    logging: *log
+  linkding:                     # bookmarks
+    image: sissbruecker/linkding:latest
+    container_name: linkding
+    restart: unless-stopped
+    ports: ["127.0.0.1:8094:9090"]
+    environment:
+      LD_SUPERUSER_NAME: ${LD_USER}
+      LD_SUPERUSER_PASSWORD: ${LD_PASS}
+      LD_CSRF_TRUSTED_ORIGINS: https://${TS_HOST}:7448
+      LD_DISABLE_REQUEST_LOGS: "true"
+    volumes: ["linkding_data:/etc/linkding/data"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging: *log
+  convertx:                     # file converter; files are deleted after 24 h
+    image: ghcr.io/c4illin/convertx:latest
+    container_name: convertx
+    restart: unless-stopped
+    ports: ["127.0.0.1:8092:3000"]
+    environment:
+      JWT_SECRET: ${CONVERTX_JWT}
+      ACCOUNT_REGISTRATION: "false"
+      HTTP_ALLOWED: "false"
+      AUTO_DELETE_EVERY_N_HOURS: "24"
+      MAX_CONVERT_PROCESS: "1"
+      PUID: "1000"
+      PGID: "1000"
+    volumes: ["convertx_data:/app/data"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 3.0
+    logging: *log
+volumes:
+  convertx_data:
+  linkding_data:
+  netalertx_data:
