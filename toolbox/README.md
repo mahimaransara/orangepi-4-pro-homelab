@@ -22,6 +22,10 @@ sudo tailscale serve --bg --https=7444 http://127.0.0.1:8090    # same for the o
 
 ConvertX lets the first visitor create the only account, so create it straight after the first start.
 
+## New-device alerts in Telegram
+
+`sudo bash netalertx-telegram.sh` connects NetAlertX to the bot whose token and chat ID are in `/etc/opi-bot.env`, then sends a test message (`--undo` removes it). Known devices are named by hand, and only new devices trigger a message.
+
 ## Security choices
 
 - Web pages are published on `127.0.0.1` only. HTTPS comes from `tailscale serve`, so only my own devices reach them (no Funnel).
