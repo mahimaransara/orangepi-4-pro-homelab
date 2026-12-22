@@ -23,7 +23,8 @@ sys.path.insert(0, "/app/server/plugins/_publisher_telegram")
 import json
 from tg import send
 try:
-    r = json.loads(send("NetAlertX is connected. You will get a message here when a new device joins the network."))
+    out = send("NetAlertX is connected. You will get a message here when a new device joins the network.")
+    r = json.loads(out[out.find("{\"ok\""):])  # curl prints its progress before the JSON
     sys.exit(0 if r.get("ok") else 1)
 except Exception as e:
     print("Test message failed:", type(e).__name__); sys.exit(1)
